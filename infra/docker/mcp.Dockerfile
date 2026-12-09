@@ -3,7 +3,7 @@ WORKDIR /src
 COPY apps/api/ .
 RUN CGO_ENABLED=0 go build -o /bin/mcp ./cmd/mcp
 
-FROM alpine:3.24
+FROM alpine:3.25
 COPY --from=build /bin/mcp /bin/mcp
 # stdio protocol: attach, no ports. OPENLANE_MCP_WORKSPACE + DATABASE_URL
 # come from the environment (one process per workspace).
